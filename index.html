@@ -387,12 +387,48 @@
       }
       .yt-title .yt-label{ color:#ff8a80; font-weight:700; margin-right:5px; }
 
-      .sister{ display:flex; gap:10px; align-items:flex-start; margin:14px 0 4px; padding:12px 16px; background:var(--bg2); border:1px solid var(--red); border-radius:10px; color:var(--text); text-decoration:none; }
-      .sister-label{ background:var(--red); color:#fff; font-weight:bold; font-size:12px; padding:2px 8px; border-radius:999px; white-space:nowrap; margin-top:1px; }
-      .sister-body{ font-size:13.5px; line-height:1.55; }
-      .sister-body strong{ font-size:14.5px; }
+      /* ---------- Multi-part merged card ---------- */
+      .thumb-a{ display:block; text-decoration:none; color:inherit; }
+      .parts{ display:flex; flex-direction:column; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+      .part-row{
+        display:flex; align-items:center; gap:10px;
+        min-height:44px; padding:9px 12px;
+        background:var(--bg2); border-bottom:1px solid var(--border);
+        text-decoration:none; color:var(--text);
+      }
+      .part-row:last-child{ border-bottom:0; }
+      .part-row:hover{ background:var(--surface2); }
+      .part-label{
+        flex:none; font-family:"Archivo", sans-serif; font-weight:800; font-size:12px; letter-spacing:.05em;
+        background:var(--gold); color:#1a1405; border-radius:5px; padding:3px 8px; line-height:1.3;
+      }
+      .part-ttl{
+        flex:1; min-width:0; font-size:12.5px; color:var(--muted); line-height:1.5;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
+      .part-ts{ flex:none; font-family:"Archivo", sans-serif; font-weight:600; font-size:11.5px; color:#ffd97a; }
+      .part-arrow{ flex:none; color:#ff8a80; font-weight:700; font-size:13px; }
+
       footer{ margin-top:44px; padding-top:18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted2); }
       footer a{ color:var(--muted); text-underline-offset:3px; }
+      .sister-link{
+        display:flex; align-items:center; gap:14px;
+        margin:14px 0 2px; padding:16px 18px;
+        background:linear-gradient(180deg, var(--surface2), var(--surface));
+        border:1px solid var(--border-strong); border-left:4px solid var(--gold);
+        border-radius:12px; text-decoration:none; color:var(--text);
+        transition:border-color .15s, transform .15s;
+      }
+      .sister-link:hover{ border-color:var(--gold); transform:translateY(-1px); }
+      .sister-text{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+      .sister-label{
+        font-family:"Archivo", sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em;
+        color:var(--gold);
+      }
+      .sister-name{ font-size:16.5px; font-weight:900; line-height:1.4; }
+      .sister-desc{ font-size:12.5px; color:var(--muted); line-height:1.5; }
+      .sister-arrow{ margin-left:auto; flex:none; font-size:20px; font-weight:800; color:var(--gold); }
+      .foot-note{ margin:0; line-height:1.8; }
 
       @media (max-width:760px){
         .matchup{ grid-template-columns:1fr; }
@@ -416,11 +452,18 @@
     <div class="wrap">
       <header class="intro">
         <h1><span class="nb">AC北斗の拳</span> <span class="accent nb">ガチ対戦動画</span><wbr /><span class="nb">アーカイブ</span></h1>
-        <p><span class="nb">AC北斗の拳</span>の<span class="nb">10先・5先</span>などの<span class="nb">ガチ対戦動画</span>をまとめたアーカイブです。各カードには<span class="nb">YouTube</span>の<span class="nb">動画タイトル</span>も併記しています。カードを選ぶと<span class="nb">YouTube</span>の動画へ飛びます<span class="nb">（開始位置つきのものはその場面から再生されます）</span>。</p>
+        <p><span class="nb">AC北斗の拳</span>の<span class="nb">10先・5先</span>などの<span class="nb">ガチ対戦動画</span>をまとめたアーカイブです。各カードには<span class="nb">YouTube</span>の<span class="nb">動画タイトル</span>も併記しています。カードを選ぶと<span class="nb">YouTube</span>の動画へ飛びます<span class="nb">（開始位置つきのものはその場面から再生されます）</span>。同じ日・同じ店舗での同じ対戦が複数本に分かれている場合は、1枚のカードにまとめて<span class="nb">part1〜</span>の形で並べています。</p>
         <p class="meta-line"><span>元データ：<a href="https://docs.google.com/spreadsheets/d/1uQnB9SnALifBEAX2WOhgL3mPCzSNtpHXLwfBXUYC8nk/edit?usp=drivesdk" target="_blank" rel="noopener">Googleスプレッドシート</a>（シートの更新内容は自動で反映されます）</span></p>
       </header>
 
-      <a class="sister" href="https://shiroueno.github.io/hnk-tournament-archive/" target="_blank" rel="noopener"><span class="sister-label">姉妹サイト</span><span class="sister-body"><strong>AC北斗の拳 大型大会アーカイブ</strong><br />大型大会の動画・組合せ・参加者リストを、プレイヤー名で検索できます →</span></a>
+      <a class="sister-link" href="https://shiroueno.github.io/hnk-tournament-archive/" target="_blank" rel="noopener">
+        <span class="sister-text">
+          <span class="sister-label">RELATED ARCHIVE</span>
+          <span class="sister-name">AC北斗の拳 大型大会アーカイブ</span>
+          <span class="sister-desc">大型大会の動画・配信アーカイブはこちら（2010年〜、プレイヤー検索つき）</span>
+        </span>
+        <span class="sister-arrow" aria-hidden="true">→</span>
+      </a>
 
       <section class="panel" aria-label="絞り込み">
         <div class="panel-head">
@@ -509,7 +552,7 @@
       </main>
 
       <footer>
-        データ元：<a href="https://docs.google.com/spreadsheets/d/1uQnB9SnALifBEAX2WOhgL3mPCzSNtpHXLwfBXUYC8nk/edit?usp=drivesdk" target="_blank" rel="noopener">AC北斗の拳 ガチ対戦動画アーカイブ（Googleスプレッドシート）</a>／ サムネイルと動画タイトルは各YouTube動画のものです。スプレッドシートを更新すると、このページにも自動で反映されます。／ 姉妹サイト：<a href="https://shiroueno.github.io/hnk-tournament-archive/" target="_blank" rel="noopener">AC北斗の拳 大型大会アーカイブ</a>
+        <p class="foot-note">データ元：<a href="https://docs.google.com/spreadsheets/d/1uQnB9SnALifBEAX2WOhgL3mPCzSNtpHXLwfBXUYC8nk/edit?usp=drivesdk" target="_blank" rel="noopener">AC北斗の拳 ガチ対戦動画アーカイブ（Googleスプレッドシート）</a>／ サムネイルと動画タイトルは各YouTube動画のものです。スプレッドシートを更新すると、このページにも自動で反映されます。</p>
       </footer>
     </div>
 
@@ -533,6 +576,7 @@
       CHAR_ORDER.forEach(function(code){ NAME2CODE[CHARS[code].name] = code; });
 
       var VIDEOS = [];
+      var GROUPS = [];
       var PLAYERS = [];
       var loaded = false;
 
@@ -669,6 +713,71 @@
         });
       }
 
+      /* ---------- grouping: 同日・同店舗・同プレイヤー・同キャラの複数動画を1カードにまとめる ---------- */
+      // YouTubeタイトルからパート番号を取り出す（前編/後編・Part N・そのN・N本目・末尾の-N）
+      function partNumber(v){
+        var title = TITLES[v.id] || "";
+        if (!title) return null;
+        var t = title.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+        if (/前編/.test(t)) return 1;
+        if (/中編/.test(t)) return 2;
+        if (/後編/.test(t)) return 3;
+        var m = /part\s*(\d+)/i.exec(t);
+        if (m) return Number(m[1]);
+        m = /その\s*(\d+)/.exec(t);
+        if (m) return Number(m[1]);
+        m = /(\d+)\s*本目/.exec(t);
+        if (m) return Number(m[1]);
+        m = /[-ー]\s*(\d+)\s*$/.exec(t);
+        if (m) return Number(m[1]);
+        return null;
+      }
+      // パート順：タイトルのパート番号が主。番号が取れないものはシート逆順
+      // （シートでは後のパートが上に並ぶ並びになっているため）をフォールバックにする
+      function sortParts(g){
+        var nums = g.parts.map(partNumber);
+        var anyNum = nums.some(function(n){ return n !== null; });
+        var decorated = g.parts.map(function(v, i){ return { v: v, i: i, n: nums[i] }; });
+        decorated.sort(function(a, b){
+          if (anyNum){
+            if (a.n !== null && b.n !== null) return (a.n - b.n) || (b.i - a.i);
+            if (a.n !== null) return -1;
+            if (b.n !== null) return 1;
+          }
+          return b.i - a.i;
+        });
+        g.parts = decorated.map(function(d){ return d.v; });
+      }
+      function refreshGroupHead(g){
+        g.rep = g.parts[0];
+        // 形式は組で1つに統一し、part1の形式を採用する（例：短時間＋長時間の組はpart1側の長時間として扱う）
+        g.fmt = g.rep.fmt;
+        g.spoiler = g.parts.some(function(v){ return v.spoiler; });
+        g.view = { fmt: g.fmt, venue: g.rep.venue, p1: g.rep.p1, c1: g.rep.c1, p2: g.rep.p2, c2: g.rep.c2 };
+      }
+      function buildGroups(){
+        var map = {}, order = [];
+        VIDEOS.forEach(function(v){
+          var key = [v.d, v.venue, v.p1, v.c1.join("&"), v.p2, v.c2.join("&")].join("\u0001");
+          if (!map[key]){ map[key] = { parts: [] }; order.push(map[key]); }
+          map[key].parts.push(v);
+        });
+        order.forEach(function(g){ sortParts(g); refreshGroupHead(g); });
+        return order;
+      }
+      // 実行時に取得したタイトルでパート順が変わったら並べ直す
+      function resortGroups(){
+        var changed = false;
+        GROUPS.forEach(function(g){
+          if (g.parts.length < 2) return;
+          var before = g.parts.map(function(v){ return v.id; }).join(",");
+          sortParts(g);
+          var after = g.parts.map(function(v){ return v.id; }).join(",");
+          if (before !== after){ changed = true; refreshGroupHead(g); }
+        });
+        return changed;
+      }
+
       /* ---------- YouTube titles: embedded TITLE_MAP first, oEmbed fallback for new videos ---------- */
       // ビルド時に全動画分を取得して埋め込んだタイトル。
       // oEmbedが401を返す埋め込み不可動画も、watchページから取得したタイトルを含む。
@@ -697,7 +806,8 @@
         if (!title) return;
         var slots = document.querySelectorAll('[data-yt-slot="' + id + '"]');
         Array.prototype.forEach.call(slots, function(el){
-          el.innerHTML = '<span class="yt-label">YouTube</span>' + esc(title);
+          if (el.classList.contains("part-ttl")) el.textContent = title;
+          else el.innerHTML = '<span class="yt-label">YouTube</span>' + esc(title);
           el.setAttribute("title", title);
           el.style.display = "";
         });
@@ -727,6 +837,8 @@
             .then(function(title){
               TITLES[id] = title; saveTitles(); applyTitle(id);
               titleState[id] = "done";
+              // 新しく分かったタイトルで複数パート組の並びが変わる場合はカードを作り直す
+              if (resortGroups()) render();
             })
             .catch(function(){ titleState[id] = "failed"; })
             .then(function(){ titleActive--; pumpTitles(); });
@@ -834,47 +946,79 @@
           return '<span class="char-tag" style="--c:' + c.color + '"><span class="dot"></span>' + esc(c.name) + "</span>";
         }).join("");
       }
-      function cardHTML(v){
-        var mirror = isMirror(v);
-        var ts = v.t ? '<span class="badge badge-ts">' + fmtTime(v.t) + "〜</span>" : "";
-        var title = v.p1 + "（" + v.c1.map(function(c){ return CHARS[c] ? CHARS[c].name : c; }).join("・") + "） vs " +
-                    v.p2 + "（" + v.c2.map(function(c){ return CHARS[c] ? CHARS[c].name : c; }).join("・") + "） " + v.fmt;
-        var thumb = v.id
-          ? '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'broken\')" />'
+      function matchupTitle(v, fmt){
+        return v.p1 + "（" + v.c1.map(function(c){ return CHARS[c] ? CHARS[c].name : c; }).join("・") + "） vs " +
+               v.p2 + "（" + v.c2.map(function(c){ return CHARS[c] ? CHARS[c].name : c; }).join("・") + "） " + fmt;
+      }
+      function matchupLineHTML(v){
+        return '<div class="matchup-line">' +
+          '<div class="player"><span class="pname">' + esc(v.p1) + "</span>" + charTags(v.c1) + "</div>" +
+          '<div class="vs-row">VS</div>' +
+          '<div class="player"><span class="pname">' + esc(v.p2) + "</span>" + charTags(v.c2) + "</div>" +
+        "</div>";
+      }
+      // サムネイル部分。rep=代表動画（単一カードはその動画、統合カードはpart1）、fmt/spoilerはカード単位の値
+      function thumbBlockHTML(rep, fmt, spoiler, mirror){
+        if (!state.showThumb) return "";
+        var ts = rep.t ? '<span class="badge badge-ts">' + fmtTime(rep.t) + "〜</span>" : "";
+        var thumb = rep.id
+          ? '<img src="https://i.ytimg.com/vi/' + rep.id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'broken\')" />'
           : "";
-        var spoilerCls = v.spoiler ? " is-spoiler is-blurred" : "";
-        var spoilerUI = v.spoiler
+        var spoilerCls = spoiler ? " is-spoiler is-blurred" : "";
+        var spoilerUI = spoiler
           ? '<span class="spoiler-overlay"><span class="spoiler-label">ネタバレ注意</span>' +
               '<button type="button" class="spoiler-reveal">サムネイルを表示</button></span>' +
               '<button type="button" class="spoiler-hide">隠す</button>'
           : "";
-        var thumbHTML = state.showThumb
-          ? '<div class="thumb' + (v.id ? "" : " broken") + spoilerCls + '">' +
-              thumb +
-              '<span class="no-thumb">NO THUMBNAIL</span>' +
-              '<span class="badge badge-fmt">' + esc(v.fmt) + "</span>" +
-              (mirror ? '<span class="badge badge-mirror">☆ 同キャラ戦</span>' : "") +
-              ts +
-              spoilerUI +
-            "</div>"
-          : "";
+        return '<div class="thumb' + (rep.id ? "" : " broken") + spoilerCls + '">' +
+            thumb +
+            '<span class="no-thumb">NO THUMBNAIL</span>' +
+            '<span class="badge badge-fmt">' + esc(fmt) + "</span>" +
+            (mirror ? '<span class="badge badge-mirror">☆ 同キャラ戦</span>' : "") +
+            ts +
+            spoilerUI +
+          "</div>";
+      }
+      function singleCardHTML(v){
+        var mirror = isMirror(v);
         var tsMeta = (!state.showThumb && v.t) ? '<span>▶ ' + fmtTime(v.t) + "〜から再生</span>" : "";
-        return '<a class="card" href="' + esc(v.url) + '" target="_blank" rel="noopener" aria-label="' + esc(title) + '">' +
-          thumbHTML +
+        return '<a class="card" href="' + esc(v.url) + '" target="_blank" rel="noopener" aria-label="' + esc(matchupTitle(v, v.fmt)) + '">' +
+          thumbBlockHTML(v, v.fmt, v.spoiler, mirror) +
           '<div class="card-body">' +
             '<div class="card-meta"><span class="date">' + esc(fmtDate(v.d)) + '</span><span class="venue">' + esc(v.venue) + "</span>" + tsMeta + "</div>" +
-            '<div class="matchup-line">' +
-              '<div class="player"><span class="pname">' + esc(v.p1) + "</span>" + charTags(v.c1) + "</div>" +
-              '<div class="vs-row">VS</div>' +
-              '<div class="player"><span class="pname">' + esc(v.p2) + "</span>" + charTags(v.c2) + "</div>" +
-            "</div>" +
+            matchupLineHTML(v) +
             '<div class="yt-title" data-yt-slot="' + esc(v.id) + '" style="display:none"></div>' +
             '<div class="card-foot"><span>' + esc(v.fmt) + (mirror ? " ・ 同キャラ戦" : "") + '</span><span class="watch">YouTubeで見る →</span></div>' +
           "</div></a>";
       }
+      function multiCardHTML(g){
+        var rep = g.rep;
+        var mirror = isMirror(rep);
+        var partsHTML = g.parts.map(function(p, i){
+          return '<a class="part-row" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="part' + (i + 1) + "：" + esc(matchupTitle(p, g.fmt)) + '">' +
+            '<span class="part-label">part' + (i + 1) + "</span>" +
+            '<span class="part-ttl" data-yt-slot="' + esc(p.id) + '" style="display:none"></span>' +
+            (p.t ? '<span class="part-ts">' + fmtTime(p.t) + "〜</span>" : "") +
+            '<span class="part-arrow">→</span>' +
+          "</a>";
+        }).join("");
+        return '<div class="card card-multi">' +
+          '<a class="thumb-a" href="' + esc(rep.url) + '" target="_blank" rel="noopener" aria-label="part1：' + esc(matchupTitle(rep, g.fmt)) + '">' +
+            thumbBlockHTML(rep, g.fmt, g.spoiler, mirror) +
+          "</a>" +
+          '<div class="card-body">' +
+            '<div class="card-meta"><span class="date">' + esc(fmtDate(rep.d)) + '</span><span class="venue">' + esc(rep.venue) + "</span></div>" +
+            matchupLineHTML(rep) +
+            '<div class="parts">' + partsHTML + "</div>" +
+            '<div class="card-foot"><span>' + esc(g.fmt) + (mirror ? " ・ 同キャラ戦" : "") + " ・ 全" + g.parts.length + '本</span><a class="watch" href="' + esc(rep.url) + '" target="_blank" rel="noopener">part1を見る →</a></div>' +
+          "</div></div>";
+      }
+      function cardHTML(g){
+        return g.parts.length > 1 ? multiCardHTML(g) : singleCardHTML(g.rep);
+      }
 
       function render(){
-        var list = VIDEOS.filter(matches);
+        var list = GROUPS.filter(function(g){ return matches(g.view); });
         document.getElementById("grid").innerHTML = list.map(cardHTML).join("");
         document.getElementById("empty").style.display = (loaded && !list.length) ? "block" : "none";
         document.getElementById("hit-num").textContent = loaded ? list.length : "–";
@@ -1057,6 +1201,7 @@
           .then(function(text){
             VIDEOS = buildVideos(parseCSV(text));
             if (!VIDEOS.length) throw new Error("csv empty");
+            GROUPS = buildGroups();
             PLAYERS = buildPlayers();
             loaded = true;
             fillFilterSelects();
