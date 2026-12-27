@@ -663,7 +663,7 @@
       var PLAYERS = [];
       var loaded = false;
 
-      var state = { fmt: "", venue: "", ca: { char: "", name: "" }, cb: { char: "", name: "" }, showThumb: true };
+      var state = { fmt: "", venue: "", ca: { char: "", name: "", exact: false }, cb: { char: "", name: "", exact: false }, showThumb: true };
 
       function isMirror(v){
         return v.c1.length === 1 && v.c2.length === 1 && v.c1[0] === v.c2[0];
@@ -1011,7 +1011,14 @@
         if (ca.char || ca.name || cb.char || cb.name){
           var sideHit = function(chars, pname, cond){
             if (cond.char && chars.indexOf(cond.char) < 0) return false;
-            if (cond.name && pname.toLowerCase().indexOf(cond.name.toLowerCase()) < 0) return false;
+            if (cond.name){
+              var q = cond.name.trim().toLowerCase();
+              if (cond.exact){
+                // リストから選んだ場合は完全一致のみ（「A&B」表記は各名前と照合）
+                var exactHit = pname.split("&").some(function(n){ return n.trim().toLowerCase() === q; });
+                if (!exactHit) return false;
+              } else if (pname.toLowerCase().indexOf(q) < 0) return false;
+            }
             return true;
           };
           var ab = sideHit(v.c1, v.p1, ca) && sideHit(v.c2, v.p2, cb);
@@ -1152,7 +1159,7 @@
 
       function resetAll(){
         state.fmt = ""; state.venue = "";
-        state.ca = { char: "", name: "" }; state.cb = { char: "", name: "" };
+        state.ca = { char: "", name: "", exact: false }; state.cb = { char: "", name: "", exact: false };
         document.getElementById("fmt").value = "";
         document.getElementById("venue").value = "";
         document.getElementById("combo-char-a").value = "";
@@ -1243,13 +1250,14 @@
               e.preventDefault();
               input.value = p.name;
               close();
-              onPick(p.name);
+              // 候補から選んだ場合は完全一致モードでセットする
+              onPick(p.name, true);
             });
             box.appendChild(b);
           });
           box.hidden = false;
         }
-        input.addEventListener("input", function(){ onPick(input.value.trim()); open(); });
+        input.addEventListener("input", function(){ onPick(input.value.trim(), false); open(); });
         input.addEventListener("focus", open);
         input.addEventListener("blur", function(){ setTimeout(close, 150); });
         input.addEventListener("keydown", function(e){
@@ -1270,8 +1278,8 @@
           }
         });
       }
-      attachSuggest("combo-name-a", function(val){ state.ca.name = val; render(); });
-      attachSuggest("combo-name-b", function(val){ state.cb.name = val; render(); });
+      attachSuggest("combo-name-a", function(val, exact){ state.ca.name = val; state.ca.exact = !!exact; render(); });
+      attachSuggest("combo-name-b", function(val, exact){ state.cb.name = val; state.cb.exact = !!exact; render(); });
 
       /* ---------- player picker (リストから選ぶ・キャラ別) ---------- */
       var pickerOverlay = document.getElementById("picker-overlay");
@@ -1286,6 +1294,7 @@
         var target = !state.ca.name ? "a" : (!state.cb.name ? "b" : "a");
         var st = target === "a" ? state.ca : state.cb;
         st.name = name;
+        st.exact = true;
         st.char = code;
         document.getElementById("combo-name-" + target).value = name;
         document.getElementById("combo-char-" + target).value = code;
