@@ -360,6 +360,76 @@
         background:rgba(240,180,41,.08);
       }
 
+      /* ---------- Player picker (リストから選ぶ) ---------- */
+      .combo-hint-row{
+        display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:12px;
+      }
+      .combo-hint-row .combo-hint{ margin:0; }
+      .picker-open-btn{
+        margin-left:auto; min-height:40px; padding:8px 16px;
+        background:var(--bg2); border:1.5px solid var(--border-strong); color:var(--text);
+        border-radius:999px; font-weight:700; font-size:13.5px; white-space:nowrap;
+      }
+      .picker-open-btn:hover{ border-color:var(--gold); color:var(--gold); }
+      .picker-overlay{
+        position:fixed; inset:0; z-index:100;
+        display:flex; align-items:center; justify-content:center;
+        background:rgba(3,5,8,.72); padding:16px;
+      }
+      .picker-overlay[hidden]{ display:none; }
+      .picker-dialog{
+        width:min(720px, 100%); max-height:calc(100dvh - 32px);
+        display:flex; flex-direction:column;
+        background:linear-gradient(180deg, var(--surface2), var(--surface));
+        border:1px solid var(--border-strong); border-radius:var(--radius);
+        box-shadow:0 24px 60px rgba(0,0,0,.6); overflow:hidden;
+      }
+      .picker-head{
+        display:flex; align-items:center; gap:12px;
+        padding:14px 18px; border-bottom:1px solid var(--border); flex:none;
+      }
+      .picker-head h3{ font-size:16px; font-weight:900; margin:0; letter-spacing:.03em; }
+      .picker-close{
+        margin-left:auto; min-height:38px; padding:7px 16px;
+        background:transparent; border:1.5px solid var(--border-strong); color:var(--muted);
+        border-radius:999px; font-weight:700; font-size:13px; white-space:nowrap;
+      }
+      .picker-close:hover{ color:var(--text); border-color:var(--gold); }
+      .picker-body{ overflow-y:auto; padding:8px 18px 18px; -webkit-overflow-scrolling:touch; }
+      .picker-empty{ color:var(--muted); font-size:14px; text-align:center; padding:28px 0 20px; margin:0; }
+      .picker-group{ border-bottom:1px dashed var(--border); padding:6px 0 12px; }
+      .picker-group:last-child{ border-bottom:0; }
+      .picker-group-head{
+        display:flex; align-items:center; gap:8px; width:100%;
+        min-height:44px; padding:8px 4px;
+        background:transparent; border:0; color:var(--text); text-align:left;
+      }
+      .picker-group-head .dot{ width:11px; height:11px; border-radius:50%; flex:none; box-shadow:0 0 0 2px rgba(255,255,255,.08); }
+      .picker-group-name{ font-size:15px; font-weight:900; letter-spacing:.03em; }
+      .picker-group-cnt{ font-size:12px; color:var(--muted); font-weight:700; }
+      .picker-chev{
+        margin-left:auto; font-size:11px; color:var(--muted); line-height:1;
+        transition:transform .15s;
+      }
+      .picker-group.is-collapsed .picker-chev{ transform:rotate(-90deg); }
+      .picker-group.is-collapsed .picker-chips{ display:none; }
+      .picker-chips{ display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 4px; }
+      .picker-chip.on{
+        border-color:var(--c); background:color-mix(in srgb, var(--c) 16%, var(--bg2));
+        box-shadow:0 0 0 1px var(--c) inset;
+      }
+      .picker-chip.on .cnt{ color:var(--muted); }
+      @media (max-width:480px){
+        .picker-overlay{ padding:10px; }
+        .picker-dialog{ max-height:calc(100dvh - 20px); }
+        .picker-body{ padding:6px 12px 14px; }
+        .picker-head{ padding:12px 14px; }
+        .picker-open-btn{ margin-left:0; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .picker-chev{ transition:none; }
+      }
+
       /* ---------- Player name suggestions ---------- */
       .suggest-wrap{ position:relative; }
       .suggest{
@@ -472,7 +542,10 @@
         </div>
 
         <div class="combo">
-          <p class="combo-hint">プレイヤー名は途中まで入力すると候補が表示されます。</p>
+          <div class="combo-hint-row">
+            <p class="combo-hint">プレイヤー名は途中まで入力すると候補が表示されます。</p>
+            <button type="button" class="picker-open-btn" id="picker-open">リストから選ぶ</button>
+          </div>
           <div class="combo-grid">
             <div class="combo-side">
               <div class="side-label"><span class="tag">SIDE A</span><span class="name">サイドA</span></div>
@@ -550,6 +623,16 @@
           <br /><button type="button" id="empty-reset">条件をリセットする</button>
         </div>
       </main>
+
+      <div class="picker-overlay" id="picker-overlay" hidden>
+        <div class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+          <div class="picker-head">
+            <h3 id="picker-title">プレイヤーを選ぶ（キャラ別）</h3>
+            <button type="button" class="picker-close" id="picker-close">閉じる</button>
+          </div>
+          <div class="picker-body" id="picker-body"></div>
+        </div>
+      </div>
 
       <footer>
         <p class="foot-note">データ元：<a href="https://docs.google.com/spreadsheets/d/1uQnB9SnALifBEAX2WOhgL3mPCzSNtpHXLwfBXUYC8nk/edit?usp=drivesdk" target="_blank" rel="noopener">AC北斗の拳 ガチ対戦動画アーカイブ（Googleスプレッドシート）</a>／ サムネイルと動画タイトルは各YouTube動画のものです。スプレッドシートを更新すると、このページにも自動で反映されます。</p>
@@ -1189,6 +1272,88 @@
       }
       attachSuggest("combo-name-a", function(val){ state.ca.name = val; render(); });
       attachSuggest("combo-name-b", function(val){ state.cb.name = val; render(); });
+
+      /* ---------- player picker (リストから選ぶ・キャラ別) ---------- */
+      var pickerOverlay = document.getElementById("picker-overlay");
+      var pickerBody = document.getElementById("picker-body");
+
+      function isPicked(name, code){
+        return (state.ca.name === name && state.ca.char === code) ||
+               (state.cb.name === name && state.cb.char === code);
+      }
+      function pickPlayer(name, code){
+        // セット先：サイドAの名前が空ならA、次にサイドB、両方埋まっていればAを上書き
+        var target = !state.ca.name ? "a" : (!state.cb.name ? "b" : "a");
+        var st = target === "a" ? state.ca : state.cb;
+        st.name = name;
+        st.char = code;
+        document.getElementById("combo-name-" + target).value = name;
+        document.getElementById("combo-char-" + target).value = code;
+        closePicker();
+        render();
+      }
+      function buildPicker(){
+        pickerBody.innerHTML = "";
+        CHAR_ORDER.forEach(function(code){
+          // PLAYERSは件数多い順→名前順にソート済み。filterでその順序を保つ
+          var players = PLAYERS.filter(function(p){ return p.chars.indexOf(code) >= 0; });
+          if (!players.length) return;
+          var group = document.createElement("div");
+          group.className = "picker-group";
+
+          var head = document.createElement("button");
+          head.type = "button";
+          head.className = "picker-group-head";
+          head.setAttribute("aria-expanded", "true");
+          head.innerHTML =
+            '<span class="dot" style="background:' + CHARS[code].color + '"></span>' +
+            '<span class="picker-group-name">' + esc(CHARS[code].name) + "</span>" +
+            '<span class="picker-group-cnt">' + players.length + "人</span>" +
+            '<span class="picker-chev" aria-hidden="true">▼</span>';
+          head.addEventListener("click", function(){
+            var collapsed = group.classList.toggle("is-collapsed");
+            head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+          });
+
+          var chipsWrap = document.createElement("div");
+          chipsWrap.className = "picker-chips";
+          players.forEach(function(p){
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip picker-chip" + (isPicked(p.name, code) ? " on" : "");
+            chip.style.setProperty("--c", CHARS[code].color);
+            chip.innerHTML = esc(p.name) + '<span class="cnt">' + p.count + "件</span>";
+            chip.addEventListener("click", function(){ pickPlayer(p.name, code); });
+            chipsWrap.appendChild(chip);
+          });
+
+          group.appendChild(head);
+          group.appendChild(chipsWrap);
+          pickerBody.appendChild(group);
+        });
+        if (!pickerBody.children.length){
+          pickerBody.innerHTML = '<p class="picker-empty">プレイヤーデータを読み込み中です。少し待ってから開き直してください。</p>';
+        }
+      }
+      function openPicker(){
+        buildPicker();
+        pickerBody.scrollTop = 0;
+        pickerOverlay.hidden = false;
+        document.body.style.overflow = "hidden";
+        document.getElementById("picker-close").focus();
+      }
+      function closePicker(){
+        pickerOverlay.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.getElementById("picker-open").addEventListener("click", openPicker);
+      document.getElementById("picker-close").addEventListener("click", closePicker);
+      pickerOverlay.addEventListener("click", function(e){
+        if (e.target === pickerOverlay) closePicker();
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape" && !pickerOverlay.hidden) closePicker();
+      });
 
       /* ---------- data loading ---------- */
       function loadData(){
