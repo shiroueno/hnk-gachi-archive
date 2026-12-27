@@ -1292,19 +1292,44 @@
         closePicker();
         render();
       }
+      // プレイヤー×キャラ単位の動画件数（buildPlayersのaddと同じ数え方でキャラごとに数える）
+      function buildCharCounts(){
+        var map = {}; // name -> { code: count }
+        function add(name, chars){
+          name = String(name).trim();
+          if (!name) return;
+          if (!map[name]) map[name] = {};
+          chars.forEach(function(c){ map[name][c] = (map[name][c] || 0) + 1; });
+        }
+        VIDEOS.forEach(function(v){
+          [[v.p1, v.c1], [v.p2, v.c2]].forEach(function(pair){
+            var names = pair[0].split("&"), chars = pair[1];
+            if (names.length > 1 && names.length === chars.length){
+              names.forEach(function(n, i){ add(n, [chars[i]]); });
+            } else {
+              names.forEach(function(n){ add(n, chars); });
+            }
+          });
+        });
+        return map;
+      }
       function buildPicker(){
+        var charCounts = buildCharCounts();
         pickerBody.innerHTML = "";
         CHAR_ORDER.forEach(function(code){
-          // PLAYERSは件数多い順→名前順にソート済み。filterでその順序を保つ
-          var players = PLAYERS.filter(function(p){ return p.chars.indexOf(code) >= 0; });
+          // 件数はそのキャラで対戦した動画だけを数え、キャラ別件数の多い順→名前順に並べる
+          var players = PLAYERS.filter(function(p){ return p.chars.indexOf(code) >= 0; }).map(function(p){
+            return { name: p.name, cnt: (charCounts[p.name] && charCounts[p.name][code]) || 0 };
+          });
+          players.sort(function(x, y){ return y.cnt - x.cnt || x.name.localeCompare(y.name, "ja"); });
           if (!players.length) return;
           var group = document.createElement("div");
-          group.className = "picker-group";
+          group.className = "picker-group is-collapsed";
 
           var head = document.createElement("button");
           head.type = "button";
           head.className = "picker-group-head";
-          head.setAttribute("aria-expanded", "true");
+          head.setAttribute("aria-expanded", "false");
           head.innerHTML =
             '<span class="dot" style="background:' + CHARS[code].color + '"></span>' +
             '<span class="picker-group-name">' + esc(CHARS[code].name) + "</span>" +
@@ -1322,7 +1347,7 @@
             chip.type = "button";
             chip.className = "chip picker-chip" + (isPicked(p.name, code) ? " on" : "");
             chip.style.setProperty("--c", CHARS[code].color);
-            chip.innerHTML = esc(p.name) + '<span class="cnt">' + p.count + "件</span>";
+            chip.innerHTML = esc(p.name) + '<span class="cnt">' + p.cnt + "件</span>";
             chip.addEventListener("click", function(){ pickPlayer(p.name, code); });
             chipsWrap.appendChild(chip);
           });
